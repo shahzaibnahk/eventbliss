@@ -20,6 +20,7 @@ const schema = new mongoose.Schema({
 
   role: {
     type: String,
+    enum: ["user", "vendor", "admin"],
     required: true,
     default: "user",
   },
@@ -83,8 +84,6 @@ const schema = new mongoose.Schema({
       },
     },
   ],
-
-
 
   createdAt: {
     type: Date,

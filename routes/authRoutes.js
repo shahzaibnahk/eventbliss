@@ -31,7 +31,7 @@ import {
 const router = express.Router();
 
 router.post("/register", singleUpload, register);
-router.post("/login", login);
+router.post("/login", login) ;
 router.get("/logout", isAuthenticated, logout);
 router.get("/me", isAuthenticated, getMyProfile);
 router.put("/changepassword", isAuthenticated, changePassword);
