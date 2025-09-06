@@ -1,5 +1,5 @@
 import { configureStore } from "@reduxjs/toolkit";
-import { authReducer, subscriptionReducer } from "./reducer/authReducer";
+import { authReducer, profileReducer, subscriptionReducer } from "./reducer/authReducer";
 import { menuReducer } from "./reducer/menuReducer";
 import { eventReducer } from "./reducer/eventReducer";
 import { decorReducer } from "./reducer/decorReducer";
@@ -16,6 +16,10 @@ export const store = configureStore({
     requests: requestReducer,
     payment: subscriptionReducer,
     package: packageReducer,
+    profile: profileReducer,
   },
 });
-export const server = "https://event-bliss-backend.onrender.com/api/v1";
+
+export const server = import.meta.env.VITE_BACKEND_URL;
+
+

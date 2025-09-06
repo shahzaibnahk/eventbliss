@@ -5,9 +5,11 @@ import Loader from "./Loader";
 import Event from "../components/Event";
 
 const Events = () => {
-  const { loading, error, message, events } = useSelector((state) => state.event);
+  const { loading, error, message, events } = useSelector(
+    (state) => state.event
+  );
   const dispatch = useDispatch();
-  
+
   useEffect(() => {
     dispatch(getAllEvents());
   }, [dispatch, error, message]);
@@ -19,13 +21,21 @@ const Events = () => {
       <div className="content my-[50px] flex flex-col items-center w-full max-w-6xl">
         <div className="heading text-center mb-[40px]">
           <h2 className="text-3xl lg:text-5xl font-bold">Featured Events</h2>
-          <p className="text-lg lg:text-xl mt-2">Discover the latest and most exciting events</p>
+          <p className="text-lg lg:text-xl mt-2">
+            Discover the latest and most exciting events
+          </p>
         </div>
 
-        <div className="events-row w-full flex flex-wrap gap-4 justify-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 w-full flex-wrap gap-4 justify-center">
           {events && events.length > 0 ? (
             events.map((e, index) => (
-              <Event key={index} title={e.title} description={e.description} link={e.link} />
+              <Event
+                image={e.image.url}
+                key={index}
+                title={e.title}
+                description={e.description}
+                link={e.link}
+              />
             ))
           ) : (
             <p className="text-center text-gray-500">No events available</p>

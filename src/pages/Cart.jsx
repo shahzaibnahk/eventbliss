@@ -11,7 +11,7 @@ const Cart = ({ user }) => {
   const { cart } = useSelector((state) => state.menu);
   const dispatch = useDispatch();
   const { loading, error, message } = useSelector((state) => state.payment);
-  
+
   const {
     loading: aLoading,
     error: aError,
@@ -19,7 +19,7 @@ const Cart = ({ user }) => {
   } = useSelector((state) => state.menu);
 
   const calculateTotalPrice = () => {
-    return cart && cart.reduce((total, item) => total + item.price, 0) || 0;
+    return (cart && cart.reduce((total, item) => total + item.price, 0)) || 0;
   };
 
   useEffect(() => {
@@ -38,7 +38,7 @@ const Cart = ({ user }) => {
       const openStripe = async () => {
         if (sessionId) {
           const stripePromise = await loadStripe(
-            "pk_test_51PInCg2NYJ075ttbhoT6jSjW6A4K2cmdVexyRiERJJ5a4J53rGD357CW5M884Ztui6JwLTqAouMJrSSiIf6bvRtY00awbgniAU"
+            import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY
           );
 
           stripePromise.redirectToCheckout({

@@ -280,7 +280,7 @@ export const createReview = (author, ratings, message) => async (dispatch) => {
       }
     );
 
-    dispatch({ type: "createReviewSuccess", payload: data.cart });
+    dispatch({ type: "createReviewSuccess", payload: data });
   } catch (error) {
     dispatch({
       type: "createReviewFail",
@@ -288,3 +288,29 @@ export const createReview = (author, ratings, message) => async (dispatch) => {
     });
   }
 };
+
+export const createContact = (name, email, message) => async (dispatch) => {
+  try {
+    dispatch({ type: "contactRequest" });
+
+    const { data } = await axios.post(
+      `${server}/create_contact`,
+      {name, email, message},
+      {
+        headers: {
+          "Content-Type": "application/json",
+        },
+
+        withCredentials: true,
+      }
+    );
+
+    dispatch({ type: "contactSuccess", payload: data});
+  } catch (error) {
+    dispatch({
+      type: "contactFail",
+      payload: error.response.data.message,
+    });
+  }
+};
+

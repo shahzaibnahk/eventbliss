@@ -39,6 +39,8 @@ import Packages from "./pages/admin/Packages";
 import CreatePackage from "./pages/admin/CreatePackage";
 import CreateReview from "./pages/CreateReview";
 import AIChat from "./pages/AIChat";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 const App = () => {
   const locomotiveScroll = new LocomotiveScroll();
   const { loading, isAuthenticated, error, message, user } = useSelector(
@@ -71,6 +73,8 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />}></Route>
         <Route path="/menu" element={<Menu />}></Route>
+        <Route path="/about" element={<About />}></Route>
+        <Route path="/contact" element={<Contact />}></Route>
         <Route
           path="/login"
           element={

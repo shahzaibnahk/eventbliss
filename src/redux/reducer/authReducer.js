@@ -132,6 +132,18 @@ export const authReducer = createReducer(
       state.error = action.payload;
     },
 
+    contactRequest: (state) => {
+      state.loading = true;
+    },
+    contactSuccess: (state, action) => {
+      state.message = action.payload.message;
+      state.loading = false;
+    },
+    contactFail: (state, action) => {
+      state.error = action.payload;
+      state.loading = false;
+    },
+
     clearError: (state) => {
       state.error = null;
     },
@@ -215,6 +227,8 @@ export const profileReducer = createReducer(
       state.error = action.payload;
       state.loading = false;
     },
+
+
 
     clearError: (state) => {
       state.error = null;

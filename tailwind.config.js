@@ -5,7 +5,7 @@ export default {
     extend: {
       colors: {
         crimson: "#DC143C",
-        gray: "#C7C7C7",
+        gray: "#0c0c0c",
         white: "#FFFFFF",
         dark_gray: "#808080",
         black: "#212121",

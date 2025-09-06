@@ -30,9 +30,9 @@ const Sidebar = ({ navList, component: Component, user, isAuthenticated }) => {
             navList.map((n) => (
               <Link
                 to={n.value}
-                className={`text-gray ${
+                className={`text-zinc-600 ${
                   isActive(n.value)
-                    ? "bg-crimson text-white w-[full] p-2 rounded-md"
+                    ? "bg-crimson !text-white w-[full] p-2 rounded-md"
                     : "bg-white"
                 }`}
               >

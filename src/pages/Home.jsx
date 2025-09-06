@@ -10,6 +10,7 @@ import { updateReqStatus } from "../redux/actions/request";
 import Loader from "./Loader";
 import { makeCartEmpty } from "../redux/actions/auth";
 import AllPackages from "./AllPackages";
+import { useNavigate } from "react-router-dom";
 
 const Home = () => {
   const { loading, error, message } = useSelector((state) => state.payment);
@@ -62,13 +63,15 @@ const Home = () => {
     }
   }, [error, message]);
 
+  const navigate = useNavigate()
+
   return loading || rLoading ? (
     <Loader />
   ) : (
-    <>
+    <> 
       <section className="w-full min-h-screen flex justify-center items-center px-4 lg:px-0">
         <div className="content flex flex-col justify-center items-center mt-[100px] lg:mt-[150px] mb-[60px] lg:mb-[80px] w-full">
-          <div className="text-container text-center w-full flex flex-col justify-center items-center">
+          <div className="text-container text-center flex flex-col justify-center items-center w-full">
             <h1 className="text-4xl lg:text-7xl font-flv text-black leading-snug lg:leading-tight">
               Leave Your Burden of <br />{" "}
               <span className="font-flv text-crimson">Event</span> Management on
@@ -79,32 +82,32 @@ const Home = () => {
               <PrimaryBtn
                 title={"Get Started"}
                 customStyling={"w-[200px] h-[50px] bg-crimson text-white"}
+                handleClick={() => {navigate('/register')}}
               />
               <PrimaryBtn
                 title={"View Menu"}
                 customStyling={
                   "w-[200px] h-[50px] border border-black text-black"
                 }
+                handleClick={() => {navigate('/menu')}}
               />
             </div>
 
             <div className="videos-container w-full lg:w-[80%] h-[200px] lg:h-[600px] mt-[20px] lg:mt-[40px] flex flex-col lg:flex-row gap-4 lg:gap-8 items-center justify-center">
-              <div className="videos-container w-[80%] h-[600px] m-auto flex justify-between items-center">
-                <video
-                  src={video}
-                  autoPlay
-                  muted
-                  loop
-                  className="w-full lg:w-[30%] h-full object-cover object-center overflow-hidden bg-black rounded-lg"
-                ></video>
-                <video
-                  src={video1}
-                  autoPlay
-                  muted
-                  loop
-                  className="w-full lg:w-[69%] h-full object-cover object-center overflow-hidden bg-black rounded-lg"
-                ></video>
-              </div>
+              <video
+                src={video}
+                autoPlay
+                muted
+                loop
+                className="w-full lg:w-[30%] h-full object-cover object-center overflow-hidden bg-black rounded-lg"
+              ></video>
+              <video
+                src={video1}
+                autoPlay
+                muted
+                loop
+                className="w-full lg:w-[69%] h-full object-cover object-center overflow-hidden bg-black rounded-lg"
+              ></video>
             </div>
           </div>
         </div>
